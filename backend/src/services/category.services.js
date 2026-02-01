@@ -3,7 +3,11 @@ import {db} from '../config/firebase.js';
 class CategoryService {
     static async getAllCategories(){
         const categoriesSnap = await db.collection('categories').where('isActive', '==', true).get();
-        return {data : categoriesSnap.docs ?? null };
+        if(categoriesSnap.empty){
+            return {data: []};
+        }
+        const categories = categoriesSnap.docs.map(doc => ({id:doc.id, ...doc.data()})); 
+        return {data : categories};
     }
 
     static async getCategoryById(categoryId){

@@ -4,8 +4,8 @@ import {ok, notFound, internalServerError, badRequest} from "../utils/response.u
 class CategoryController {
     static async getAllCategories(req, res){
         try {
-            const result = CategoryService.getAllCategories(); 
-            if(!result.data){
+            const result = await CategoryService.getAllCategories(); 
+            if(result.data.length == 0){
                 return notFound(res,"no categories found");
             }
             return ok(res,result.data,"Retrieved categories successfully");
@@ -20,7 +20,7 @@ class CategoryController {
             if(!categoryId){
                 return badRequest(res, "Category ID is required");
             }
-            const result = CategoryService.getCategoryById(categoryId);
+            const result = await CategoryService.getCategoryById(categoryId);
             if(!result.data){
                 return notFound(res, "Category not found");
             }

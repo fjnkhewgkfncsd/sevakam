@@ -5,6 +5,7 @@ import userInitRoutes from "./userInit.routes.js";
 import providerRoutes from "./provider.routes.js";
 import finderRoutes from "./finder.routes.js";
 import categoryRoute from './category.routes.js';
+import serviceRoutes from './service.routes.js';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use("/providers", providerRoutes);
 router.use("/users", userInitRoutes);
 router.use("/finders", finderRoutes);
 router.use("/categories",categoryRoute);
+router.use("/services",serviceRoutes);
 
 export default router;
