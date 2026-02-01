@@ -26,6 +26,10 @@ export function internalServerError(res, message = "Internal Server Error", data
     sendResponse(res, 500, false, message, data);
 }
 
+export function noContent(res,message = "No Content") {
+    return sendResponse(res, 204, true, message);
+}
+
 export function sendResponse(res, status, success, message, data = null) {
     return res.status(status).json({
         success,

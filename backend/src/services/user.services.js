@@ -39,12 +39,13 @@ class UserService {
             rolePayload = {
             bio: "",
             phoneNumber: "",
+            PhotoUrl: user.picture ?? '',
             ratePerHour: 0,
             city: "",
             location: null,
             serviceId: "",
             serviceName: "",
-            serviceImage: "",
+            serviceImageUrl: "",
             birthday: null,
             ratingCount:0,
             ratingSum:0,
@@ -56,6 +57,7 @@ class UserService {
             roleRef = db.collection("finders").doc(user.uid);
             rolePayload = {
             city: "",
+            PhotoUrl: user.picture ?? '',
             phoneNumber: "",
             birthday: null,
             location: null,
